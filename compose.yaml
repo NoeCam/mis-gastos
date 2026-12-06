@@ -1,0 +1,9 @@
+name: proyectofinal
+services:
+  angular:
+    build: .
+    image: proyectofinal-angular:1
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - ./frontend:/home/node/frontend
