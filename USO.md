@@ -23,7 +23,7 @@ ProyectoFinal/
 ├── .dockerignore   Qué no se envía a Docker al construir la imagen
 ├── .gitignore      Qué no se sube a GitHub
 ├── frontend/       Proyecto Angular
-├── backend/        Reservada para el backend (aún sin definir)
+├── backend/        Reservada para el backend
 └── USO.md          Este documento
 ```
 
@@ -44,14 +44,7 @@ Describe el servicio `angular`:
 - Publica el puerto **4200** únicamente en `127.0.0.1`, es decir, solo accesible desde el propio equipo.
 - Monta la carpeta local `./frontend` dentro del contenedor en `/home/node/frontend`. El código vive en el equipo, no dentro del contenedor, así que no se pierde al eliminarlo.
 
-Cuando se defina el resto del stack (por ejemplo backend y base de datos), se añadirán más servicios en este mismo archivo.
-
-### .dockerignore y .gitignore
-
-- `.dockerignore` excluye todo del contexto de construcción, porque la imagen solo necesita el `Dockerfile`.
-- `.gitignore` evita subir a GitHub `node_modules/`, `.angular/`, `dist/`, `.env` y `.DS_Store`. Esos archivos se regeneran en cada equipo.
-
-## Uso en mi ordenador (Mac, chip M3)
+## Uso en mi ordenador
 
 **Requisito:** Docker Desktop instalado y en ejecución.
 
@@ -68,11 +61,14 @@ Dentro del contenedor:
 
 ```bash
 node -v && npm -v && ng version     # comprobar las versiones
-ng new misgastos --directory . --defaults --package-manager=npm
+ng new misgastos --directory . --defaults --package-manager=npm --skip-git
 ng serve --host 0.0.0.0 --port 4200
 ```
 
-Después se abre <http://localhost:4200> en el navegador. Ctrl+C detiene el servidor.
+<http://localhost:4200> en el navegador para ver el proyecto
+Ctrl+C detiene el servidor.
+
+`--skip-git` evita que Angular cree un repositorio Git dentro de `frontend/`. El repositorio es único y está en la raíz de `ProyectoFinal/`.
 
 ### Uso diario
 
@@ -86,10 +82,19 @@ Al terminar: `docker compose stop` (detiene el contenedor y conserva los archivo
 
 ### Sincronizar con GitHub
 
+Los comandos de Git se ejecutan **fuera del contenedor**, en una terminal normal del equipo, no dentro de `docker compose exec`. Ahí está la identidad de Git y las credenciales de GitHub, y el contenedor es desechable: lo que se configure dentro se pierde al recrearlo.
+
 ```bash
 git pull        # al empezar
 git add . && git commit -m "mensaje"
 git push        # al terminar
+```
+
+Si Git pide identidad, se configura solo para este repositorio (sin `--global`):
+
+```bash
+git config user.name "Nombre"
+git config user.email "correo"
 ```
 
 Hay que subir siempre `package-lock.json`. Al clonar el repositorio en otro equipo, las dependencias se instalan con `npm ci` dentro del contenedor.
@@ -105,7 +110,7 @@ En el aula ya existe un entorno Docker propio, que se arranca con `Angular-Aula.
 
    ```bash
    cd ~
-   git clone <URL-del-repositorio> ProyectoFinal
+   git clone https://github.com/NoeCam/mis-gastos ProyectoFinal
    cd ProyectoFinal
    ```
 
@@ -126,7 +131,7 @@ En el aula ya existe un entorno Docker propio, que se arranca con `Angular-Aula.
 
    Después se abre <http://localhost:4200> en el navegador de Windows.
 
-5. Al terminar la sesión, subir los cambios con `git push`. Los datos de `DebianDWCC` se pierden si el equipo se limpia con la opción 7 del lanzador.
+5. Al terminar la sesión, subir los cambios con `git push`, ejecutado en `DebianDWCC` fuera del contenedor. Al ser un equipo sin identidad configurada, hay que fijarla para este repositorio con `git config user.name` y `git config user.email` (sin `--global`). Los datos de `DebianDWCC` se pierden si el equipo se limpia con la opción 7 del lanzador.
 
 ### Puntos a comprobar en clase
 
