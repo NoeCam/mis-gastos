@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { BarraLateral } from './components/menu/barra-lateral/barra-lateral';
+import { BarraSuperior } from './components/menu/barra-superior/barra-superior';
+import { BarraSuperiorSecundaria } from './components/menu/barra-superior-secundaria/barra-superior-secundaria';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [BarraLateral, BarraSuperior, BarraSuperiorSecundaria],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

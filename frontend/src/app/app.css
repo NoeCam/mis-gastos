@@ -1,0 +1,24 @@
+/******************** ESTILOS GLOBALES *************************/
+:host {
+    --color-principal: rgb(0, 121, 113);
+    --color-secundario: rgb(113, 160, 156);
+    --resto-del-texto: rgb(60, 60, 60);
+    --contraste: rgb(243, 178, 143);
+    --color-claro: rgb(246, 245, 242);
+}
+
+p {
+    color: var(--resto-del-texto);
+    background-color: var(--color-claro);
+    border: 3px solid var(--contraste);
+}
+
+.otra {
+    background-color: var(--color-secundario);
+    border: none;
+    color: var(--color-claro);
+}
+
+h1 {
+    color: var(--color-principal);
+}
