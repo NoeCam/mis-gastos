@@ -1,8 +1,9 @@
-<h1>Hola mundo</h1>
-
-<p>Soy noe</p>
-<p class="otra">Prueba</p>
-
-<app-barra-superior></app-barra-superior>
-<app-barra-superior-secundaria></app-barra-superior-secundaria>
-<app-barra-lateral></app-barra-lateral>
+<app-encabezado />
+<app-barra-superior />
+<main>
+    <app-barra-lateral class="lateral"/>
+    <section class="areaPrincipal">
+        <router-outlet />
+    </section>
+</main>
+<app-pie-de-pagina />

@@ -3,6 +3,9 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    // "strictNullChecks": false, La puedo poner si sé que siempre va a ir información.
+    "noImplicitAny": true, // agregada por Borja
+    "strictPropertyInitialization": false, // agregada por Borja
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
@@ -23,9 +26,6 @@
   "references": [
     {
       "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.spec.json"
     }
   ]
 }

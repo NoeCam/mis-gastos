@@ -2,23 +2,26 @@
 :host {
     --color-principal: rgb(0, 121, 113);
     --color-secundario: rgb(113, 160, 156);
-    --resto-del-texto: rgb(60, 60, 60);
-    --contraste: rgb(243, 178, 143);
+    --color-resaltado: rgb(0, 222, 207);
+    --color-oscuro: rgb(60, 60, 60);
+    --contraste: rgb(252, 159, 109);
     --color-claro: rgb(246, 245, 242);
+    
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-p {
-    color: var(--resto-del-texto);
+.areaPrincipal { grid-area: areaPrincipal; }
+.lateral {grid-area: lateral; }
+
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    grid-template-areas: 'lateral areaPrincipal';
+}
+
+.areaPrincipal {
     background-color: var(--color-claro);
-    border: 3px solid var(--contraste);
-}
-
-.otra {
-    background-color: var(--color-secundario);
-    border: none;
-    color: var(--color-claro);
-}
-
-h1 {
-    color: var(--color-principal);
 }

@@ -1,0 +1,11 @@
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--color-secundario);
+    color: var(--color-claro);
+    padding: 10px 20px;
+}
+
+a {
+    font-size: 1.1rem;
+}

@@ -1,0 +1,24 @@
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--color-principal);
+}
+
+h1 {
+    color: var(--color-claro);
+}
+
+a {
+    color: var(--color-claro);
+    background-color: var(--color-resaltado);
+    padding: 1rem;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+a:hover {
+    transform: scale(1.1) translateX(5px);
+}

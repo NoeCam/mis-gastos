@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BarraSuperiorSecundaria } from './barra-superior-secundaria';
+import { PieDePagina } from './pie-de-pagina';
 
-describe('BarraSuperiorSecundaria', () => {
-  let component: BarraSuperiorSecundaria;
-  let fixture: ComponentFixture<BarraSuperiorSecundaria>;
+describe('PieDePagina', () => {
+  let component: PieDePagina;
+  let fixture: ComponentFixture<PieDePagina>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BarraSuperiorSecundaria],
+      imports: [PieDePagina],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(BarraSuperiorSecundaria);
+    fixture = TestBed.createComponent(PieDePagina);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
