@@ -82,70 +82,36 @@ Al terminar: `docker compose stop` (detiene el contenedor y conserva los archivo
 
 ### Sincronizar con GitHub
 
-Los comandos de Git se ejecutan **fuera del contenedor**, en una terminal normal del equipo, no dentro de `docker compose exec`. Ahí está la identidad de Git y las credenciales de GitHub, y el contenedor es desechable: lo que se configure dentro se pierde al recrearlo.
+Los comandos de Git se ejecutan **fuera del contenedor**, en una terminal normal del equipo, no dentro de `docker compose exec`. 
 
 ```bash
-git pull        # al empezar
+git pull        
+
 git add . && git commit -m "mensaje"
-git push        # al terminar
-```
-
-Si Git pide identidad, se configura solo para este repositorio (sin `--global`):
-
-```bash
-git config user.name "Nombre"
-git config user.email "correo"
+git push        
 ```
 
 Hay que subir siempre `package-lock.json`. Al clonar el repositorio en otro equipo, las dependencias se instalan con `npm ci` dentro del contenedor.
 
 ## Uso en clase (Windows con WSL)
 
-> **Nota:** esta parte depende de cómo esté configurado el equipo del aula y no se ha probado todavía. Los puntos marcados con ⚠ hay que comprobarlos en clase.
-
-En el aula ya existe un entorno Docker propio, que se arranca con `Angular-Aula.cmd`. Ese entorno funciona sobre una distribución WSL llamada `DebianDWCC`, con Docker instalado dentro. El entorno de este proyecto es independiente y se puede ejecutar en esa misma distribución.
-
-1. Abrir una terminal de `DebianDWCC` (por ejemplo, desde VS Code con **WSL: DebianDWCC**).
-2. Clonar el repositorio dentro de la distribución (no en una carpeta de Windows, para que sea rápido):
-
+> **Nota:** La carpeta conectada con Github es la que está dentro del disco D con mi nombre. Tengo que hacer: 
    ```bash
-   cd ~
-   git clone https://github.com/NoeCam/mis-gastos ProyectoFinal
-   cd ProyectoFinal
+   git pull
    ```
 
-3. Construir y arrancar el contenedor:
-
-   ```bash
-   sudo docker compose build
-   sudo docker compose up -d
-   sudo docker compose exec angular bash
-   ```
-
+1. Copiar la carpeta public, si es que hice cambios ahí, src y tsconfig.json.
+2. Pegar todo dentro de la carpeta: 
+3. Arrancar el contenedor: con el archivo que nos pasó el profe que está dentro de la carpeta Angular también en el disco D con mi nombre.
 4. Dentro del contenedor, instalar dependencias y servir el proyecto:
 
    ```bash
    npm ci
    ng serve --host 0.0.0.0 --port 4200
    ```
+5. Al terminar la sesión, copiar los archivos modificados a la carpeta de la **Nota** y 
+   ```bash
+   git add . && git commit -m "mensaje"
+   git push
+   ```
 
-   Después se abre <http://localhost:4200> en el navegador de Windows.
-
-5. Al terminar la sesión, subir los cambios con `git push`, ejecutado en `DebianDWCC` fuera del contenedor. Al ser un equipo sin identidad configurada, hay que fijarla para este repositorio con `git config user.name` y `git config user.email` (sin `--global`). Los datos de `DebianDWCC` se pierden si el equipo se limpia con la opción 7 del lanzador.
-
-### Puntos a comprobar en clase
-
-- ⚠ **Acceso a Docker Hub.** `docker compose build` descarga la imagen `node:26.13.1-bookworm`. Si la red del aula lo bloquea, habrá que llevar la imagen ya construida para la arquitectura de esos equipos (amd64), exportada con `docker image save` y cargada con `docker image load`.
-- ⚠ **Acceso a GitHub y a npm** desde la red del aula, para `git clone` y `npm ci`.
-- ⚠ **Docker en marcha** en `DebianDWCC`. El lanzador lo arranca con la opción 3. Si no, `sudo service docker start`.
-- ⚠ **Equipos compartidos:** no dejar guardada la sesión de GitHub. Usar un token con permisos mínimos y cerrar sesión al terminar.
-- ⚠ **Arquitectura.** Mi Mac usa arm64 y los equipos del aula, previsiblemente, x64 (amd64). No se puede copiar la imagen de un equipo al otro. Se construye en cada uno, o se genera expresamente con `docker buildx build --platform linux/amd64`.
-
-## Resumen
-
-| | Casa (Mac M3) | Clase (Windows + WSL) |
-|---|---|---|
-| Código | GitHub | GitHub |
-| Entorno | Docker Compose | Docker Compose (en `DebianDWCC`) |
-| Arquitectura | arm64 | amd64 |
-| Comandos | `docker compose ...` | `sudo docker compose ...` |

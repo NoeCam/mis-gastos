@@ -1,0 +1,7 @@
+<nav aria-label="Lateral">
+    <ul>
+        @for (menu of menusLateralQueSeMostraran(); track menu.id) {
+            <li>{{ menu.opcionMenu }}</li>
+        }
+    </ul>
+</nav>

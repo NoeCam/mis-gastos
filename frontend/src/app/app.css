@@ -4,7 +4,7 @@
     --color-secundario: rgb(113, 160, 156);
     --color-resaltado: rgb(0, 222, 207);
     --color-oscuro: rgb(60, 60, 60);
-    --contraste: rgb(252, 159, 109);
+    --contraste: rgba(252, 159, 109, 0.5);
     --color-claro: rgb(246, 245, 242);
     
     display: flex;

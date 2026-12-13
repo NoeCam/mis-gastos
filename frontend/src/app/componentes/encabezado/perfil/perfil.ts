@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MenuLateral } from '../../../modelos/menu-lateral';
 
 @Component({
   imports: [],
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './perfil.css',
   templateUrl: './perfil.html',
 })
-export class Perfil {}
+export class Perfil {
+  
+
+}
