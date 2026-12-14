@@ -1,0 +1,22 @@
+@if (pendientes().length != 0) {
+    <table>
+        <thead>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+            <th></th>
+        </thead>
+        <tbody>
+            @for (articulo of pendientes(); track articulo.id) {
+                <tr>
+                    <td>{{ articulo.nombre }}</td>
+                    <td>{{ articulo.tipo }}</td>
+                    <td>{{ articulo.cantidad }}</td>
+                    <td><button (click)="marcarComoComprado(articulo)">Marcar como comprado</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+} @else {
+    <p>No hay artículos pendientes de compra</p>
+}

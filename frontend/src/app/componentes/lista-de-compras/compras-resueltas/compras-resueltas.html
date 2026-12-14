@@ -1,0 +1,22 @@
+@if (resueltas().length != 0) {
+    <table>
+        <thead>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+            <th></th>
+        </thead>
+        <tbody>
+            @for (articulo of resueltas(); track articulo.id) {
+                <tr>
+                    <td>{{ articulo.nombre }}</td>
+                    <td>{{ articulo.tipo }}</td>
+                    <td>{{ articulo.cantidad }}</td>
+                    <td><button (click)="marcarComoFaltante(articulo)">Marcar como faltante</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+} @else {
+    <p>Lista de articulos en el hogar vacía</p>
+}

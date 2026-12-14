@@ -62,5 +62,5 @@ export class App {
       case '/comparador-de-super': return this.menuLateralComparadorDeSuper;
       default: return [];
     }
-  })
+  }) 
 }
