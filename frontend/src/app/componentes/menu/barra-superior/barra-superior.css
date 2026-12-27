@@ -2,7 +2,7 @@ nav ul {
     display: flex;
     justify-content: space-evenly;
     background-color: var(--color-secundario);
-    color: var(--color-claro);
+    color: var(--color-blanco);
     padding: 10px 20px;
 }
 

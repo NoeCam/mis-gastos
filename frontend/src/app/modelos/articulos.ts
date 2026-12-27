@@ -3,6 +3,6 @@ export interface Articulos {
     nombre: string,
     descripcion?: string,
     cantidad?: number,
-    tipo?: string,
+    tipo: string,
     hayEnCasa?: boolean,
 }

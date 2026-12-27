@@ -1,0 +1,11 @@
+[
+    { "id": 1, "nombre": "Arroz", "cantidad": 3, "tipo": "Comida", "hayEnCasa": true },
+    { "id": 2, "nombre": "Fideos", "cantidad": 3, "tipo": "Comida", "hayEnCasa": false },
+    { "id": 3, "nombre": "Queso para rallar", "cantidad": 3, "tipo": "Comida", "hayEnCasa": true },
+    { "id": 4, "nombre": "Tomates", "cantidad": 3, "tipo": "Comida", "hayEnCasa": false },
+    { "id": 5, "nombre": "Palta", "cantidad": 3, "tipo": "Comida", "hayEnCasa": true },
+    { "id": 6, "nombre": "Limpiador de madera", "cantidad": 3, "tipo": "Limpieza", "hayEnCasa": true },
+    { "id": 7, "nombre": "Lejía", "cantidad": 3, "tipo": "Limpieza", "hayEnCasa": true },
+    { "id": 8, "nombre": "Limpiador de pisos", "cantidad": 3, "tipo": "Limpieza", "hayEnCasa": false },
+    { "id": 9, "nombre": "KH7", "cantidad": 3, "tipo": "Limpieza", "hayEnCasa": false }
+  ]

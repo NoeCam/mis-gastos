@@ -8,11 +8,11 @@ header {
 }
 
 h1 {
-    color: var(--color-claro);
+    color: var(--color-blanco);
 }
 
 a {
-    color: var(--color-claro);
+    color: var(--color-blanco);
     background-color: var(--color-resaltado);
     padding: 1rem;
     border-radius: 15px;
@@ -21,4 +21,5 @@ a {
 
 a:hover {
     transform: scale(1.1) translateX(5px);
+    box-shadow: 1px 1px 10px var(--color-secundario);
 }

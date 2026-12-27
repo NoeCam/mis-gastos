@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Articulos } from '../../modelos/articulos';
 import { ComprasResueltas } from './compras-resueltas/compras-resueltas';
 import { PendientesDeCompra } from './pendientes-de-compra/pendientes-de-compra';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   imports: [ComprasResueltas, PendientesDeCompra],
@@ -11,17 +12,17 @@ import { PendientesDeCompra } from './pendientes-de-compra/pendientes-de-compra'
 })
 export class ListaDeCompras {
 
-  listaDeArticulosDelHogar: Articulos[] = [
-    { id: 1, nombre: 'Arroz', tipo: 'Comida', hayEnCasa: true },
-    { id: 2, nombre: 'Fideos', tipo: 'Comida', hayEnCasa: false },
-    { id: 3, nombre: 'Queso para rallar', tipo: 'Comida', hayEnCasa: true },
-    { id: 4, nombre: 'Tomates', tipo: 'Comida', hayEnCasa: false },
-    { id: 5, nombre: 'Palta', tipo: 'Comida', hayEnCasa: true },
-    { id: 6, nombre: 'Limpiador de madera', tipo: 'Limpieza', hayEnCasa: true },
-    { id: 7, nombre: 'Lejía', tipo: 'Limpieza', hayEnCasa: true },
-    { id: 8, nombre: 'Limpiador de pisos', tipo: 'Limpieza', hayEnCasa: false },
-    { id: 9, nombre: 'KH7', tipo: 'Limpieza', hayEnCasa: false },
-  ];
+  listaDeArticulosDelHogar: Articulos[] = [];
+
+  constructor(private clienteHTTP: HttpClient, private detectorCambios: ChangeDetectorRef) { }
+  ngOnInit(): void {
+    this.clienteHTTP.get<Omit<Articulos, 'id'>[]>('/data/listaDeArticulosDelHogar.json').subscribe({
+      next: (datos) => {
+        this.listaDeArticulosDelHogar = datos.map((lista, indice) => ({ ...lista, id: indice + 1 }));
+        this.detectorCambios.markForCheck();
+      }
+    });
+  }
 
   pendienteDeCompra(): Articulos[] {
     return this.listaDeArticulosDelHogar.filter(listaDeArticulosDelHogar => !listaDeArticulosDelHogar.hayEnCasa);

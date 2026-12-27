@@ -1,18 +1,44 @@
-@if (resueltas().length != 0) {
+<div class="filtros">
+    <select name="Criterio de filtrado" [(ngModel)]="criterioSeleccionado">
+        <option value="">Sin filtro</option>
+        <option value="nombre">Nombre</option>
+        <option value="tipo">Tipo</option>
+    </select>
+
+    @if (criterioSeleccionado == "nombre") {
+        <div class="filtroNombre">
+            <input type="text" aria-label="Nombre para filtrar" [(ngModel)]="valorNombre">
+        </div>
+    }
+
+    @if (criterioSeleccionado == 'tipo') {
+        <div class="tipo">
+            <select aria-label="Tipo de artículo" [(ngModel)]="tipo">
+                <option value="">Todos los tipos</option>
+                <option value="Comida">Comida</option>
+                <option value="Limpieza">Limpieza</option>
+            </select>
+        </div>
+    }
+</div>
+
+@if (articulosFiltrados.length != 0) {
     <table>
         <thead>
-            <th>Nombre</th>
-            <th>Tipo</th>
-            <th>Cantidad</th>
-            <th></th>
+            <tr>
+                <th (click)="ordenarPor('nombre')">Nombre {{ flecha('nombre') }}</th>
+                <th (click)="ordenarPor('tipo')">Tipo {{ flecha('tipo') }}</th>
+                <th>Cantidad</th>
+                <th></th>
+            </tr>
         </thead>
         <tbody>
-            @for (articulo of resueltas(); track articulo.id) {
+            @for (articulo of articulosFiltrados; track articulo.id) {
                 <tr>
                     <td>{{ articulo.nombre }}</td>
                     <td>{{ articulo.tipo }}</td>
                     <td>{{ articulo.cantidad }}</td>
-                    <td><button (click)="marcarComoFaltante(articulo)">Marcar como faltante</button></td>
+                    <td><button (click)="marcarComoFaltante(articulo)">🛒</button></td>
                 </tr>
             }
         </tbody>

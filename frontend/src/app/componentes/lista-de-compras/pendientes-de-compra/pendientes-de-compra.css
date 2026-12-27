@@ -1,0 +1,42 @@
+/* tabla */
+table {
+    margin: 1rem auto;
+    background-color: var(--color-claro);
+    border-radius: 10px;
+    border: solid 1px var(--color-resaltado);
+}
+
+th, td {
+    border: solid 1px var(--color-resaltado);
+    padding: 0.5rem;
+    border-radius: 10px;
+}
+
+button {
+    padding: 0.5rem;
+    border-radius: 100%;
+    background-color: var(--color-claro);
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 5px 5px 10px var(--color-secundario);
+}
+
+/* filtros */
+.filtros select {
+    background-color: var(--color-resaltado);
+    color: var(--color-blanco);
+    padding: 0.5rem;
+    border: none;
+    margin: 0.5rem;
+    border-radius: 5px;
+}
+
+.filtros input {
+    border: solid 1px var(--color-resaltado);
+    color: var(--color-principal);
+    padding: 0.5rem;
+    margin: 0.5rem;
+    border-radius: 5px;
+}

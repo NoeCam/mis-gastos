@@ -1,0 +1,11 @@
+* {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+div {
+    margin-top: 1rem;
+    flex-direction: row;
+    gap: 2rem;
+}
