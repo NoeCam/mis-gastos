@@ -1,8 +1,9 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { MenuLateral } from '../../../modelos/menu-lateral';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-barra-lateral',
   styleUrl: './barra-lateral.css',
   templateUrl: './barra-lateral.html',
@@ -10,10 +11,4 @@ import { MenuLateral } from '../../../modelos/menu-lateral';
 export class BarraLateral {
   // Según el menú superior seleccionado, es el menú lateral que se mostrará
   menusLateralQueSeMostraran = input<MenuLateral[]>();
-
-  // Esto es para que me muestre el contenido correspondiente al presionar un botón de la barra lateral
-  opcionSeleccionada = output<MenuLateral>();
-  seleccionar(menu: MenuLateral) {
-    this.opcionSeleccionada.emit(menu);
-  }
 }

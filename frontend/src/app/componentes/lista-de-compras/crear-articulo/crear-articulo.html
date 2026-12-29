@@ -1,45 +1,43 @@
-<form class="formulario">
-    <label for="nombre">Nombre</label>
-    <input type="text" name="nombre" [(ngModel)]="nombre" required>
+<div class="fondo-modal">
+    <section class="modal">
+        <header class="modal-cabecera">
+            <h5>Crea un artículo nuevo</h5>
+            <button type="button" class="cerrar" (click)="cerrar()">×</button>
+        </header>
+            
+        <form class="formulario">
+            <label for="nombre">Nombre</label>
+            <input type="text" name="nombre" [(ngModel)]="nombre" required>
 
-    <label for="descripcion">Descripción</label>
-    <input type="text" name="descripcion" [(ngModel)]="descripcion">
+            <label for="descripcion">Descripción</label>
+            <input type="text" name="descripcion" [(ngModel)]="descripcion">
 
-    <label for="cantidad">Cantidad</label>
-    <input type="number" name="cantidad" [(ngModel)]="cantidad">
+            <label for="cantidad">Cantidad</label>
+            <input type="number" name="cantidad" [(ngModel)]="cantidad">
 
-    <label for="tipo">Tipo</label>
-    <select name="tipo" [(ngModel)]="tipo">
-        <option value="Comida">Comida</option>
-        <option value="Limpieza">Limpieza</option>
-    </select>
+            <label for="tipo">Tipo</label>
+            <select name="tipo" [(ngModel)]="tipo">
+                <option value="Comida">Comida</option>
+                <option value="Limpieza">Limpieza</option>
+            </select>
 
-    <label for="super">Super</label>
-    <select name="super" [(ngModel)]="super">
-        <option value="Froiz">Froiz</option>
-        <option value="Gadis">Gadis</option>
-        <option value="Mercadona">Mercadona</option>
-        <option value="Lidl">Lidl</option>
-        <option value="Familia">Familia</option>
-        <option value="Eroski">Eroski</option>
-        <option value="Corte Inglés">Corte Inglés</option>
-    </select>
-
-    <div>
-        <button type="button" class="cancelar" (click)="cerrar()">×</button>
-        <button type="button" class="crear" (click)="pedirConfirmacion()">Crear artículo</button>
-    </div>
-</form>
-
-@if (mostrarConfirmacion) {
-    <div class="fondo-modal">
-        <section class="modal">
-            <h2>¿Estás seguro que quieres guardar este nuevo artículo?</h2>
+            <label for="super">Super</label>
+            <select name="super" [(ngModel)]="super">
+                <option value="Froiz">Froiz</option>
+                <option value="Gadis">Gadis</option>
+                <option value="Mercadona">Mercadona</option>
+                <option value="Lidl">Lidl</option>
+                <option value="Familia">Familia</option>
+                <option value="Eroski">Eroski</option>
+                <option value="Corte Inglés">Corte Inglés</option>
+            </select>
 
             <div class="botones">
-                    <button type="button" class="cancelar" (click)="cancelarConfirmacion()">Cancelar</button>
-                    <button type="button" class="crear" (click)="guardarNuevoArticulo()">Ok</button>
+                <button type="button" class="cancelar" (click)="cerrar()">Cancelar</button>
+                <button type="button" class="crear" (click)="guardarNuevoArticulo()">Ok</button>
             </div> 
-        </section>     
-    </div>             
-}
+        </form>
+
+    
+    </section>     
+</div>  

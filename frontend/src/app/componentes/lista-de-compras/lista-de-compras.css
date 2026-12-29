@@ -9,18 +9,40 @@
     flex-direction: column;
     margin: 0 auto;
     margin-top: 1rem;
-    flex-direction: row;
     gap: 2rem;
     overflow-y: auto;
     min-height: 0;
 }
 
-.contenido > section {
+.listas {
     margin-top: 1rem;
+    display: flex;
     flex-direction: row;
     gap: 2rem;
 }
 
 h2 {
-    text-align: center;
+    text-align: start;
+}
+
+.nuevo-articulo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nuevo-articulo button {
+    background-color: var(--color-resaltado);
+    border: solid 1px var(--color-secundario);
+    cursor: pointer;
+    padding: 1rem;
+    border-radius: 50%;
+    color: var(--color-blanco);
+    font-weight: bold;
+    box-shadow: 5px 5px 10px var(--color-secundario);
+}
+
+.nuevo-articulo button:active {
+    transform: scale(0.9);
 }

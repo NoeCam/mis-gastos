@@ -17,7 +17,7 @@ li {
     padding-top: 0.4rem;
 }
 
-button {
+a {
     width: 100%;
     text-align: start;
     border-radius: 8px;
@@ -29,17 +29,17 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+a:hover {
     background-color: var(--color-secundario);
     color: var(--color-blanco);
 }
 
-button:active {
-    border-left: solid 3px var(--color-principal);
-    color: var(--color-blanco);
+a.active-button {
+    border-left: solid 4px var(--color-principal);
+    color: var(--color-oscuro);
 }
 
-button:focus-visible {
+a:focus-visible {
     background-color: var(--color-resaltado);
     color: var(--color-blanco);
 }

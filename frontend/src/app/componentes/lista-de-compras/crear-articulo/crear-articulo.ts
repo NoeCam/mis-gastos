@@ -18,24 +18,10 @@ export class CrearArticulo {
   super: string = 'Froiz';
   cantidad: number = 1;
 
-  // modal inicialmente cerrado
-  mostrarConfirmacion = false;
-
-  // abre el modal si tengo el nombre
-  pedirConfirmacion(): void {
-    if (this.nombre) {
-      this.mostrarConfirmacion = true;
-    }
-  }
-
-  // cierra el modal
-  cancelarConfirmacion(): void {
-    this.mostrarConfirmacion = false;
-  }
-
   // Funcion que guarda el nuevo artículo
   guardarNuevoArticulo(): void {
-    let nuevo: Omit<Articulos, 'id'> = {
+    if (this.nombre) {
+      let nuevo: Omit<Articulos, 'id'> = {
       nombre: this.nombre,
       descripcion: this.descripcion,
       cantidad: this.cantidad,
@@ -43,7 +29,7 @@ export class CrearArticulo {
       super: this.super,
     };
     this.crear.emit(nuevo);
-    this.mostrarConfirmacion = false;
+    }
   }
 
   // cancela el formulario

@@ -1,17 +1,27 @@
-<app-barra-lateral class="lateral" [menusLateralQueSeMostraran]="menuLateral"/>
+<app-barra-lateral class="lateral" [menusLateralQueSeMostraran]="menuLateral" />
 <div class="contenido">
-    <section>
-        <h2>Pendientes de compras</h2>
-        <app-pendientes-de-compra 
-            [pendientes]="pendienteDeCompra()" 
-            (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)"
-            (cantidadActualizada)="cambiarCantidad($event)" 
-        />
-    </section>
-      
-    <section>
-        <h2>Compras resueltas</h2>
-        <app-compras-resueltas [resueltas]="compraResuelta()" 
-            (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)" />
-    </section>
+    <div class="nuevo-articulo">
+        <h2>Nuevo artículo</h2>
+        <button (click)="mostrarCrearNuevoArticulo = true">+</button>
+    </div>
+
+    <div class="listas">
+        <section>
+            <h2>Pendientes de compras</h2>
+            <app-pendientes-de-compra [pendientes]="pendienteDeCompra()"
+                (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)"
+                (cantidadActualizada)="cambiarCantidad($event)" />
+        </section>
+
+        <section>
+            <h2>Compras resueltas</h2>
+            <app-compras-resueltas [resueltas]="compraResuelta()"
+                (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)" />
+        </section>
+    </div>
+    
 </div>
+
+@if (mostrarCrearNuevoArticulo) {
+    <app-crear-articulo (crear)="crearArticulo($event)" (cancelar)="mostrarCrearNuevoArticulo = false" />
+}

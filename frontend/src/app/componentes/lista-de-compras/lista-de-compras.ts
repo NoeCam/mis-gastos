@@ -1,26 +1,30 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { Articulos } from '../../modelos/articulos';
-import { ComprasResueltas } from './compras-resueltas/compras-resueltas';
-import { PendientesDeCompra } from './pendientes-de-compra/pendientes-de-compra';
-import { HttpClient } from '@angular/common/http';
+import { ChangeDetectorRef, Component} from '@angular/core';
 import { MenuLateral } from '../../modelos/menu-lateral';
 import { BarraLateral } from '../menu/barra-lateral/barra-lateral';
+import { Articulos } from '../../modelos/articulos';
+import { PendientesDeCompra } from './pendientes-de-compra/pendientes-de-compra';
+import { ComprasResueltas } from './compras-resueltas/compras-resueltas';
+import { HttpClient } from '@angular/common/http';
+import { CrearArticulo } from './crear-articulo/crear-articulo';
 
 @Component({
-  imports: [ComprasResueltas, PendientesDeCompra, BarraLateral],
+  imports: [BarraLateral, PendientesDeCompra, ComprasResueltas, CrearArticulo],
   selector: 'app-lista-de-compras',
   styleUrl: './lista-de-compras.css',
   templateUrl: './lista-de-compras.html',
 })
+
 export class ListaDeCompras {
   menuLateral: MenuLateral[] = [
-    { id: 1, opcionMenu: 'Lista' },
-    { id: 2, opcionMenu: 'Agregar' }
+    { id: 1, opcionMenu: 'Lista', routerLink: '/lista-de-compras' },
   ];
 
-  listaDeArticulosDelHogar: Articulos[] = [];
+  // booleano para mostrar el modal de creación de nuevo artículo
+  mostrarCrearNuevoArticulo = false;
 
   // Lee el JSON
+  listaDeArticulosDelHogar: Articulos[] = [];
+
   constructor(private clienteHTTP: HttpClient, private detectorCambios: ChangeDetectorRef) { }
   ngOnInit(): void {
     this.clienteHTTP.get<Omit<Articulos, 'id'>[]>('/data/listaDeArticulosDelHogar.json').subscribe({
@@ -59,5 +63,12 @@ export class ListaDeCompras {
     this.listaDeArticulosDelHogar = this.listaDeArticulosDelHogar.map(lista =>
       lista.id === artic.id ? { ...lista, cantidad: artic.cantidad } : lista
     );
+  }
+
+  // Crear nuevo Artículo
+  crearArticulo(nuevo: Omit<Articulos, 'id'>): void {
+    const id = this.listaDeArticulosDelHogar.reduce((maximo, articulo) => Math.max(maximo, articulo.id), 0) + 1;
+    this.listaDeArticulosDelHogar.push({...nuevo, id});
+    this.mostrarCrearNuevoArticulo = false;
   }
 }

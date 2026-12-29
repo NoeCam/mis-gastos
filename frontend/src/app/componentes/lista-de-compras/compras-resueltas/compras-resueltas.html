@@ -29,7 +29,7 @@
                 <th (click)="ordenarPor('nombre')">Nombre {{ flecha('nombre') }}</th>
                 <th (click)="ordenarPor('tipo')">Tipo {{ flecha('tipo') }}</th>
                 <th>Cantidad</th>
-                <th></th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -38,7 +38,15 @@
                     <td>{{ articulo.nombre }}</td>
                     <td>{{ articulo.tipo }}</td>
                     <td>{{ articulo.cantidad }}</td>
-                    <td><button (click)="marcarComoFaltante(articulo)">🛒</button></td>
+                    <td><button (click)="marcarComoFaltante(articulo)">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                                <circle cx="10" cy="28" r="2"/>
+                                <circle cx="24" cy="28" r="2"/>
+                                <path d="M4.9806,2.8039A1,1,0,0,0,4,2H0V4H3.18L7.0194,23.1961A1,1,0,0,0,8,24H26V22H8.82l-.8-4H26a1,1,0,0,0,.9762-.783L29.2445,7H27.1971l-1.9989,9H7.62Z"/>
+                                <path d="M16 3h2v4h4v2h-4v4h-2V9h-4V7h4Z"/>
+                            </svg>
+                        </button>
+                    </td>
                 </tr>
             }
         </tbody>

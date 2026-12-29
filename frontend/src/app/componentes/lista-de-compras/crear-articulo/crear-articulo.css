@@ -1,0 +1,73 @@
+.fondo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-color: rgba(80, 80, 80, 0.638) ;
+}
+
+.modal {
+    width: min(100%, 480px);
+    max-height: 80dvh;
+    overflow-y: auto;
+    background-color: var(--color-blanco);
+    color: var(--color-oscuro);
+    box-shadow: 10px 10px 50px var(--color-principal);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.modal-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.5rem;
+}
+
+.cerrar {
+    border: 0;
+    background-color: transparent;
+    color: red;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    padding: 0.7rem;
+}
+
+.botones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.botones button {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: 0;
+    box-shadow: 5px 5px 10px var(--color-secundario);
+}
+
+.botones button:active {
+    transform: scale(0.9);
+}
+
+.cancelar {
+    background-color: rgba(255, 0, 0, 0.801);
+    color: var(--color-blanco);
+}
+
+.crear {
+    background-color: var(--color-resaltado);
+}
