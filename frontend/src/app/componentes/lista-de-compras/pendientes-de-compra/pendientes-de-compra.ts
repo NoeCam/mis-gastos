@@ -12,6 +12,7 @@ export class PendientesDeCompra {
   pendientes = input.required<Articulos[]>();
 
   actualizarArticulosFaltantes = output<Articulos>();
+  cantidadActualizada = output<Articulos>();
 
   marcarComoComprado(articulo: Articulos): void {
     this.actualizarArticulosFaltantes.emit(articulo);
@@ -75,5 +76,12 @@ export class PendientesDeCompra {
 
       return this.ordenAscendente ? resultado : -resultado;
     });
+  }
+
+  // Cambio en la cantidad de articulos
+  cambiarCantidad(articulo: Articulos, cantidad: number): void {
+    if (cantidad >= 1) {
+      this.cantidadActualizada.emit({ ...articulo, cantidad });
+    }
   }
 }

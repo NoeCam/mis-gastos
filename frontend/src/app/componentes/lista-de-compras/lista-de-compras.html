@@ -1,11 +1,16 @@
 <div>
   <section>
     <h2>Pendientes de compras</h2>
-    <app-pendientes-de-compra [pendientes]="pendienteDeCompra()" (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)" />
+    <app-pendientes-de-compra 
+      [pendientes]="pendienteDeCompra()" 
+      (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)"
+      (cantidadActualizada)="cambiarCantidad($event)" 
+    />
   </section>
 
   <section>
     <h2>Compras resueltas</h2>
-    <app-compras-resueltas [resueltas]="compraResuelta()" (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)" />
+    <app-compras-resueltas [resueltas]="compraResuelta()" 
+      (actualizarArticulosFaltantes)="actualizarCompraResuelta($event)" />
   </section>
 </div>

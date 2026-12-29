@@ -14,6 +14,7 @@ export class ListaDeCompras {
 
   listaDeArticulosDelHogar: Articulos[] = [];
 
+  // Lee el JSON
   constructor(private clienteHTTP: HttpClient, private detectorCambios: ChangeDetectorRef) { }
   ngOnInit(): void {
     this.clienteHTTP.get<Omit<Articulos, 'id'>[]>('/data/listaDeArticulosDelHogar.json').subscribe({
@@ -24,6 +25,7 @@ export class ListaDeCompras {
     });
   }
 
+  // Las próximas 3 funciones son los botones de carrito y papelera que cambian un artículo de una lista a la otra.
   pendienteDeCompra(): Articulos[] {
     return this.listaDeArticulosDelHogar.filter(listaDeArticulosDelHogar => !listaDeArticulosDelHogar.hayEnCasa);
   }
@@ -33,16 +35,23 @@ export class ListaDeCompras {
   }
 
   actualizarCompraResuelta(articuloEnCesta: Articulos): void {
-    this.listaDeArticulosDelHogar = this.listaDeArticulosDelHogar.map(listaDeArticulosDelHogar => {
-      if(JSON.stringify(listaDeArticulosDelHogar) == JSON.stringify(articuloEnCesta)) {
-        if (listaDeArticulosDelHogar.hayEnCasa) {
-          return { ...listaDeArticulosDelHogar, hayEnCasa: false };
+    this.listaDeArticulosDelHogar = this.listaDeArticulosDelHogar.map(lista => {
+      if(lista.id == articuloEnCesta.id) {
+        if (lista.hayEnCasa) {
+          return { ...lista, hayEnCasa: false };
         } else {
-          return { ...listaDeArticulosDelHogar, hayEnCasa: true };
+          return { ...lista, hayEnCasa: true };
         }
       } else {
-        return listaDeArticulosDelHogar;
+        return lista;
       }
     })
+  }
+
+  // Es para actualizar la cantidad de cada articulo que quiero comprar
+  cambiarCantidad(artic: Articulos): void {
+    this.listaDeArticulosDelHogar = this.listaDeArticulosDelHogar.map(lista =>
+      lista.id === artic.id ? { ...lista, cantidad: artic.cantidad } : lista
+    );
   }
 }

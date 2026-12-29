@@ -12,6 +12,10 @@ th, td {
     border-radius: 10px;
 }
 
+td:nth-child(3) {
+    text-align: center;
+}
+
 button {
     padding: 0.5rem;
     border-radius: 100%;

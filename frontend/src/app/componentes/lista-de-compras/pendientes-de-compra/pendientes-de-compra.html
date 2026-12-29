@@ -37,7 +37,9 @@
                 <tr>
                     <td>{{ articulo.nombre }}</td>
                     <td>{{ articulo.tipo }}</td>
-                    <td>{{ articulo.cantidad }}</td>
+                    <td><input type="number" aria-label="Cantidad" min="1" 
+                                [ngModel]="articulo.cantidad" 
+                                (ngModelChange)="cambiarCantidad(articulo, $event)"></td>
                     <td><button (click)="marcarComoComprado(articulo)">🗑️</button></td>
                 </tr>
             }
