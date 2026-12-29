@@ -20,6 +20,6 @@ a {
 }
 
 a:hover {
-    transform: scale(1.1) translateX(5px);
-    box-shadow: 1px 1px 10px var(--color-secundario);
+    transform: scale(1.1);
+    box-shadow: 1px 1px 5px var(--color-secundario);
 }

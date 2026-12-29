@@ -3,14 +3,20 @@ import { Articulos } from '../../modelos/articulos';
 import { ComprasResueltas } from './compras-resueltas/compras-resueltas';
 import { PendientesDeCompra } from './pendientes-de-compra/pendientes-de-compra';
 import { HttpClient } from '@angular/common/http';
+import { MenuLateral } from '../../modelos/menu-lateral';
+import { BarraLateral } from '../menu/barra-lateral/barra-lateral';
 
 @Component({
-  imports: [ComprasResueltas, PendientesDeCompra],
+  imports: [ComprasResueltas, PendientesDeCompra, BarraLateral],
   selector: 'app-lista-de-compras',
   styleUrl: './lista-de-compras.css',
   templateUrl: './lista-de-compras.html',
 })
 export class ListaDeCompras {
+  menuLateral: MenuLateral[] = [
+    { id: 1, opcionMenu: 'Lista' },
+    { id: 2, opcionMenu: 'Agregar' }
+  ];
 
   listaDeArticulosDelHogar: Articulos[] = [];
 

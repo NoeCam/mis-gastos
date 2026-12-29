@@ -6,27 +6,15 @@
     --color-oscuro: rgb(60, 60, 60);
     --color-claro: rgba(0, 222, 207, 0.112);
     --color-blanco: rgb(255, 255, 255);
-    --color-contraste: rgba(252, 159, 109, 0.5);
     
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-}
-
-.areaPrincipal { grid-area: areaPrincipal; }
-.lateral {grid-area: lateral; }
-
-main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 5fr;
-    grid-template-areas: 'lateral areaPrincipal';
-}
-
-.areaPrincipal {
+    min-height: 100dvh;
+    color: var(--color-oscuro);
     background-color: var(--color-blanco);
 }
 
-* {
-    color: var(--color-oscuro);
+main {
+    flex: 1;
+    display: flex;
 }

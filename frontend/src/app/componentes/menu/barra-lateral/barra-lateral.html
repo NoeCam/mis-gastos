@@ -1,7 +1,7 @@
 <nav aria-label="Lateral">
     <ul>
         @for (menu of menusLateralQueSeMostraran(); track menu.id) {
-            <li>{{ menu.opcionMenu }}</li>
+            <li><button type="button" (click)="seleccionar(menu)">{{ menu.opcionMenu }}</button></li>
         }
     </ul>
 </nav>

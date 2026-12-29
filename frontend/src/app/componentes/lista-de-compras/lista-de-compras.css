@@ -1,11 +1,26 @@
-* {
+:host {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  flex: 1;
+}
+
+.contenido {
     display: flex;
     flex-direction: column;
     margin: 0 auto;
-}
-
-div {
     margin-top: 1rem;
     flex-direction: row;
     gap: 2rem;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.contenido > section {
+    margin-top: 1rem;
+    flex-direction: row;
+    gap: 2rem;
+}
+
+h2 {
+    text-align: center;
 }

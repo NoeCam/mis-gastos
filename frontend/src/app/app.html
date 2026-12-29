@@ -1,9 +1,6 @@
 <app-encabezado />
 <app-barra-superior />
 <main>
-    <app-barra-lateral class="lateral" [menusLateralQueSeMostraran]="menuActual()"/>
-    <section class="areaPrincipal">
-        <router-outlet />
-    </section>
+    <router-outlet />
 </main>
 <app-pie-de-pagina />
