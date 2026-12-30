@@ -12,22 +12,38 @@ th, td {
     border-radius: 10px;
 }
 
-button {
+td:nth-child(3) {
+    text-align: center;
+    background-color: var(--color-blanco);
+}
+
+/* Botones de acciones */
+.acciones {
     padding: 0.5rem;
     border-radius: 100%;
     background-color: var(--color-claro);
     border: solid 1px var(--color-principal);
     color: var(--color-principal);
+    box-shadow: 5px 5px 10px var(--color-secundario);
+    margin: 0 5px;
 }
 
-button svg {
+.acciones svg {
     width: 1.1rem;
     height: 1.1rem;
 }
 
-button:hover {
-    transform: scale(1.1);
-    box-shadow: 5px 5px 10px var(--color-secundario);
+.acciones:active {
+    transform: scale(0.9);
+}
+
+/* Botón de cantidad */
+.botonMenos,
+.botonMas {
+    border: 0;
+    padding: 0.5rem;
+    background-color: transparent;
+    color: var(--color-secundario);
 }
 
 /* filtros */
